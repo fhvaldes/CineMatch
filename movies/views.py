@@ -102,7 +102,7 @@ def search(request):
     """
     query = request.GET.get("q")
     if query:
-        movies = Movie.objects.filter(title__icontains(query))
+        movies = Movie.objects.filter(title__icontains=query)
     else:
         movies = Movie.objects.none()  # Return an empty queryset if query is None or empty
     return render(request, "search.html", {"movies": movies})

@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django.db.utils import OperationalError, ProgrammingError
 from .models import UserProfile, Movie
 
 
@@ -20,10 +21,18 @@ class UserProfileForm(forms.ModelForm):
     """
     A form for updating user profiles. Inherits from Django's ModelForm.
     """
-    preferred_genre = forms.ChoiceField(
-        choices=[(genre, genre) for genre in Movie.objects.values_list('genre', flat=True).distinct()], required=False,
-        help_text="Select your preferred genre from the available options."
-    )
+    preferred_genre = forms.ChoiceField(choices=[], required=False)
+
+    def __init__(self, *args, **kwargs):
+        """
+        Initialize the form and populate genre choices.
+        """
+        super().__init__(*args, **kwargs)
+        try:
+            genres = Movie.objects.values_list("genre", flat=True).distinct()
+            self.fields["preferred_genre"].choices = [(genre, genre) for genre in genres if genre]
+        except (OperationalError, ProgrammingError):
+            self.fields["preferred_genre"].choices = []
 
     class Meta:
         """
