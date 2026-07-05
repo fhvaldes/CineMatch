@@ -2,7 +2,8 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from django.contrib.auth.models import User
-from .models import UserProfile
+from .services.profiles import get_or_create_profile
+
 
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
@@ -16,7 +17,7 @@ def create_user_profile(sender, instance, created, **kwargs):
         **kwargs: Additional keyword arguments.
     """
     if created:
-        UserProfile.objects.create(user=instance)
+        get_or_create_profile(instance)
 
 
 @receiver(post_save, sender=User)
@@ -29,4 +30,4 @@ def save_user_profile(sender, instance, **kwargs):
         instance (User): The instance of the User model that was saved.
         **kwargs: Additional keyword arguments.
     """
-    instance.userprofile.save()
+    get_or_create_profile(instance)

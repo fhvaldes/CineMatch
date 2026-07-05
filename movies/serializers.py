@@ -3,13 +3,18 @@ from .models import Movie
 
 
 class MovieSerializer(serializers.ModelSerializer):
-    """
-    Serializer for the Movie model.
-    """
+    genres = serializers.ListField(child=serializers.CharField(), read_only=True)
 
     class Meta:
-        """
-        Meta class to specify the model and fields to be used in the serializer.
-        """
         model = Movie
-        fields = "__all__"
+        fields = [
+            "id",
+            "title",
+            "overview",
+            "release_date",
+            "genre",
+            "genres",
+            "director",
+            "poster_url",
+            "tmdb_id",
+        ]
