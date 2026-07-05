@@ -4,6 +4,9 @@
 
 {% block content %}
     <h1>Resultados de búsqueda</h1>
+    {% if query %}
+        <p>Mostrando coincidencias para <strong>{{ query }}</strong>.</p>
+    {% endif %}
     {% if movies %}
         <ul>
             {% for movie in movies %}

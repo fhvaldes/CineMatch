@@ -1,8 +1,6 @@
 # CineMatch
 
-![Cinematch](img.png)
-
-CineMatch is a Django-based web application that allows users to sign up, log in, view and update their profiles, search for movies, and get movie recommendations based on their preferred genre. It also includes an API to list all movies.
+CineMatch is a Django-based web application that allows users to sign up, log in, manage their profiles, search for movies, and get recommendations based on their preferred genre. It also includes a small read-only API for the movie catalog.
 
 ## Features
 
@@ -13,6 +11,7 @@ CineMatch is a Django-based web application that allows users to sign up, log in
 - Movie search functionality
 - Movie detail view
 - API to list all movies
+- TMDB ingestion command with fallback sample catalog
 
 ## Installation
 
@@ -33,17 +32,30 @@ CineMatch is a Django-based web application that allows users to sign up, log in
     pip install -r requirements.txt
     ```
 
-4. Apply migrations:
+4. Configure environment variables:
+    ```bash
+    export DJANGO_SECRET_KEY="replace-me"
+    export DJANGO_DEBUG="true"
+    export DJANGO_ALLOWED_HOSTS="localhost,127.0.0.1"
+    export TMDB_API_KEY=""
+    ```
+
+5. Apply migrations:
     ```bash
     python manage.py migrate
     ```
 
-5. Create a superuser:
+6. Create a superuser:
     ```bash
     python manage.py createsuperuser
     ```
 
-6. Run the development server:
+7. Optionally load the movie catalog:
+    ```bash
+    python manage.py fetch_movies
+    ```
+
+8. Run the development server:
     ```bash
     python manage.py runserver
     ```
@@ -55,15 +67,23 @@ To run the tests, use the following command:
 python manage.py test
 ```
 
+For a coverage report:
+```bash
+coverage run manage.py test
+coverage report
+```
+
 ## API Endpoints
 
-- `GET /api/movies/` - List all movies
+- `GET /movies/api/movies/` - List all movies
 
 ## Project Structure
 
-- `movies/` - Contains the main application code
+- `movies/` - Main application code
+- `movies/selectors.py` - Read-only query helpers
+- `movies/services/` - Business logic and TMDB integration
+- `movies/web_views.py` - Server-rendered HTML views
+- `movies/api_views.py` - DRF API views
 - `templates/` - Contains the HTML templates
 - `static/` - Contains static files (CSS, JavaScript, images)
-- `tests.py` - Contains the test cases for the application
-- `urls.py` - Contains the URL configurations
-- `views.py` - Contains the view functions
+- `.github/workflows/django.yml` - CI pipeline

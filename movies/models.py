@@ -1,11 +1,7 @@
-from django import forms
-from django.db import models
 from django.contrib.auth.models import User
+from django.db import models
 
 class Movie(models.Model):
-    """
-    Model representing a movie.
-    """
     title = models.CharField(max_length=255)
     overview = models.TextField()
     release_date = models.DateField()
@@ -14,23 +10,25 @@ class Movie(models.Model):
     poster_url = models.URLField()
     tmdb_id = models.IntegerField(unique=True)
 
+    class Meta:
+        ordering = ["title"]
+
+    @property
+    def genres(self) -> list[str]:
+        return [genre.strip() for genre in self.genre.split(",") if genre.strip()]
+
     def __str__(self):
-        """
-        String representation of the Movie model.
-        """
         return self.title
 
 
 class UserProfile(models.Model):
-    """
-    Model representing a user profile.
-    """
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     favorite_movies = models.ManyToManyField(Movie, blank=True)
     preferred_genre = models.CharField(max_length=100, blank=True, null=True)
 
+    class Meta:
+        verbose_name = "user profile"
+        verbose_name_plural = "user profiles"
+
     def __str__(self):
-        """
-        String representation of the UserProfile model.
-        """
         return self.user.username

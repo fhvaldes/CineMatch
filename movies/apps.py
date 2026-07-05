@@ -9,7 +9,4 @@ class MoviesConfig(AppConfig):
     name = 'movies'
 
     def ready(self):
-        """
-        Method to import signals when the application is ready.
-        """
-        import movies.signals
+        from . import signals

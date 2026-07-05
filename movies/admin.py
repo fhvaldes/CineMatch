@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import UserProfile,Movie
+
+from .models import Movie, UserProfile
 
 admin.site.register(UserProfile)
 admin.site.register(Movie)
